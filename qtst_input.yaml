@@ -1,0 +1,20 @@
+barrier_data:
+  - id: 1
+    name: "example_barrier_1"
+    stable_frequency_file: "stable_1.yaml"
+    saddle_frequency_file: "saddle.yaml"
+    adiabatic_barrier_height: 0.8            # eV
+    zpe_corrected_barrier_height: 0.6        # eV
+    barrier_imaginary_frequency: 33.140575   # THz
+    integral_down_limit: -100
+    temperatures: [200, 300, 400, 500, 600]
+
+  - id: 2
+    name: "example_barrier_2"
+    stable_frequency_file: "stable_2.yaml"
+    saddle_frequency_file: "saddle.yaml"
+    adiabatic_barrier_height: 0.8        # eV
+    zpe_corrected_barrier_height: 0.6    # eV
+    barrier_imaginary_frequency: 46.41   # THz
+    integral_down_limit: -100
+    temperatures: [200, 300, 400, 500, 600]

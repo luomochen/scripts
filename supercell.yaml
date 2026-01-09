@@ -1,0 +1,26 @@
+primitive_structure_file: equal_sites.vasp
+expand_times: 12
+element_order:
+- H
+supercell_shape: sc
+supercell_matrix:
+- - 2
+  - 2
+  - 0
+- - -2
+  - 1
+  - 0
+- - 0
+  - 0
+  - 2
+transposed_matrix:
+- - 2
+  - -2
+  - 0
+- - 2
+  - 1
+  - 0
+- - 0
+  - 0
+  - 2
+note: 'Matrix format: ASE uses P matrix, Phonopy/VESTA use P.T'
