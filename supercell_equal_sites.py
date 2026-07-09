@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 #-----------------------------------------------------------------
 # This script is used to find equivalent sites in a primitive cell.
@@ -13,8 +13,13 @@ from ase.io import vasp
 def load_supercell_data(filename="supercell.yaml") -> tuple:
     """
     Load supercell data from YAML file.
+    
+    Parameters:
+    -----------
     filename: str
+    
     Returns:
+    --------
         pstruc_file: str, path to primitive structure file
         P: np.ndarray, supercell matrix
     """

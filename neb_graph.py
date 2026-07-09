@@ -15,6 +15,7 @@ from ase.io import vasp
 from scipy import interpolate
 from scipy.constants import physical_constants
 from matplotlib import pyplot as plt
+from matplotlib.ticker import AutoMinorLocator
 
 def image_distance(directs1, directs2, latt_vec_matrix):
     """ Calculate the distance between each image using pbc.
@@ -113,18 +114,34 @@ def plot_reaction_path_graph(dist_list, free_energy_diff_list):
     xs = np.linspace(0, dist_list[-1], 500)
     ys = model(xs)
     # Plot the free energy - reaction coordianate diagram.
+    plt.rcParams['font.family'] = 'sans-serif'
+    plt.rcParams['font.sans-serif'] = ['Arial']
+    plt.rcParams['axes.linewidth'] = 1.2
     fig, ax = plt.subplots(figsize=(10, 8), dpi=150)
     max_value_index = free_energy_diff_list.index(max(free_energy_diff_list))
     ax.set_title(f"Barrier = {round(free_energy_diff_list[max_value_index], 3)} eV", 
-                 fontsize=25, color='black')
-    ax.set_xlabel(r"Reaction coordiante ($\mathrm{\AA}$)", fontsize=20)
-    ax.set_ylabel(r"$\mathrm{\Delta}$H (eV)", fontsize=20)
-    ax.tick_params(axis='both', which='major', labelsize=18)
+                 fontsize=30, color='black')
+    ax.set_xlabel(r"Reaction coordiante ($\mathrm{\AA}$)", fontsize=25)
+    ax.set_ylabel(r"$\mathrm{\Delta}$H (eV)", fontsize=25)
     ax.scatter(dist_list, free_energy_diff_list, edgecolors='red', 
-               facecolors='white', s=400, linewidths=3, zorder=2)
+               facecolors='white', s=500, linewidths=3, zorder=2)
     ax.plot(xs, ys, c="black", linewidth=3, zorder=1)
-    ax.grid(True)
-    
+    ax.grid(True, linewidth=1, alpha=0.5)
+    ax.minorticks_on()
+    ax.xaxis.set_minor_locator(AutoMinorLocator(5))
+    ax.yaxis.set_minor_locator(AutoMinorLocator(5))    
+    ax.tick_params(direction = 'in', 
+                   length = 5, 
+                   width = 1.0, 
+                   top = True, 
+                   right = True, 
+                   labelsize = 22)
+    ax.tick_params(which = 'minor', 
+                   direction = 'in', 
+                   length = 3, 
+                   width = 0.8, 
+                   top = True, 
+                   right = True)
     fig.tight_layout()
     fig.savefig("neboutcome.png")
     
